@@ -37,22 +37,27 @@ This sample demonstrates how to secure file upload operations in a Blazor applic
 
 **Visual Studio Code**
 
-1. Clone the repository.
-2. Open the repository folder in Visual Studio Code.
-3. Navigate to the project directory.
+1. Open the repository folder in Visual Studio Code.
+2. Open the integrated terminal.
+3. Navigate to the `Server` project directory in BlazorFileUploadJWT:
 
 ```bash
-cd BlazorFileUploadJWT
+cd Server 
+```
+
+4. Restore project dependencies:
+
+```bash
 dotnet restore
+```
+
+5. Run the application:
+
+```bash
 dotnet run
 ```
 
-4. Open the URL displayed in the application output window.
-
-## Project Structure
-
-- `BlazorFileUploadJWT/Client/Pages/Index.razor` - Hosts the Syncfusion `SfUploader` component, configures upload and remove endpoints, and attaches authorization headers through the `FileSelected` and `BeforeRemove` events.
-- `BlazorFileUploadJWT/Server/Controllers/FileActionController.cs` - Provides the `Save` and `Remove` API endpoints that validate authorization headers, save uploaded files, prevent duplicate uploads, and remove files from the server.
+6. Open the local URL displayed in the terminal after the application starts.
 
 ## Support and Feedback
 

@@ -1,8 +1,6 @@
-﻿using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Headers;
-using Microsoft.AspNetCore.Hosting;
-
 
 namespace BlazorFileUploadJWT.Server.Controllers
 {
@@ -10,18 +8,18 @@ namespace BlazorFileUploadJWT.Server.Controllers
     [ApiController]
     public class FileActionController : Controller
     {
-        private Microsoft.AspNetCore.Hosting.IHostingEnvironment hostingEnv;
+        private IWebHostEnvironment hostingEnv;
         public IActionResult Index()
         {
             return View();
         }
-        public FileActionController(Microsoft.AspNetCore.Hosting.IHostingEnvironment env)
+        public FileActionController(IWebHostEnvironment env)
         {
             this.hostingEnv = env;
         }
 
         [HttpPost("[action]")]
-        public async void Save(IList<IFormFile> UploadFiles)
+        public void Save(IList<IFormFile> UploadFiles)
         {
             //to get authorization Header to handle save file on server side  
             var authorizationHeader = Request.Headers["Authorization"];
@@ -29,7 +27,7 @@ namespace BlazorFileUploadJWT.Server.Controllers
             {
                 Response.Clear();
                 Response.StatusCode = 401;
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = "Unauthorized";
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = "Unauthorized";
                 return;
             }
             try
@@ -38,8 +36,8 @@ namespace BlazorFileUploadJWT.Server.Controllers
                 {
                     if (UploadFiles != null)
                     {
-                        var filename = ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName.Trim('"');
-                        filename = hostingEnv.WebRootPath + $@"\{filename}";
+                        var filename = ContentDispositionHeaderValue.Parse(file.ContentDisposition).FileName!.Trim('"');
+                        filename = Path.Combine(hostingEnv.WebRootPath ?? hostingEnv.ContentRootPath, Path.GetFileName(filename));
                         if (!System.IO.File.Exists(filename))
                         {
                             using (FileStream fs = System.IO.File.Create(filename))
@@ -52,7 +50,7 @@ namespace BlazorFileUploadJWT.Server.Controllers
                         {
                             Response.Clear();
                             Response.StatusCode = 204;
-                            Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = "File already exists.";
+                            Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = "File already exists.";
                         }
                     }
                 }
@@ -62,8 +60,8 @@ namespace BlazorFileUploadJWT.Server.Controllers
                 Response.Clear();
                 Response.ContentType = "application/json; charset=utf-8";
                 Response.StatusCode = 204;
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = "File failed to upload";
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = e.Message;
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = "File failed to upload";
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = e.Message;
             }
 
         }
@@ -76,12 +74,12 @@ namespace BlazorFileUploadJWT.Server.Controllers
             {
                 Response.Clear();
                 Response.StatusCode = 401;
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = "Unauthorized";
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = "Unauthorized";
                 return;
             }
             try
             {
-                var filename = hostingEnv.ContentRootPath + $@"\{UploadFiles[0].FileName}";
+                var filename = Path.Combine(hostingEnv.ContentRootPath, Path.GetFileName(UploadFiles[0].FileName));
                 if (System.IO.File.Exists(filename))
                 {
                     System.IO.File.Delete(filename);
@@ -91,8 +89,8 @@ namespace BlazorFileUploadJWT.Server.Controllers
             {
                 Response.Clear();
                 Response.StatusCode = 200;
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = "File removed successfully";
-                Response.HttpContext.Features.Get<IHttpResponseFeature>().ReasonPhrase = e.Message;
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = "File removed successfully";
+                Response.HttpContext.Features.Get<IHttpResponseFeature>()!.ReasonPhrase = e.Message;
             }
         }
     }

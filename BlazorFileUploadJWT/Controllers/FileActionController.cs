@@ -2,17 +2,13 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Http.Headers;
 
-namespace BlazorFileUploadJWT.Server.Controllers
+namespace BlazorFileUploadJWT.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class FileActionController : Controller
+    public class FileActionController : ControllerBase
     {
         private IWebHostEnvironment hostingEnv;
-        public IActionResult Index()
-        {
-            return View();
-        }
         public FileActionController(IWebHostEnvironment env)
         {
             this.hostingEnv = env;

@@ -4,7 +4,7 @@ File uploads are a common requirement in modern web applications. In this tutori
 
 ## Overview
 
-This sample demonstrates how to secure file upload operations in a Blazor application using the Syncfusion [Blazor File Upload](https://www.syncfusion.com/blazor-components/blazor-file-upload) component and authorization headers sent to server-side endpoints. The application shows how authenticated upload requests can be handled by ASP.NET Core controller actions that validate incoming authorization information before saving or removing files. This approach helps developers protect upload APIs while maintaining a seamless client-side upload experience.
+This sample is a Blazor Web App with interactive WebAssembly render mode (.NET 10). It demonstrates how to secure file upload operations in a Blazor application using the Syncfusion [Blazor File Upload](https://www.syncfusion.com/blazor-components/blazor-file-upload) component and authorization headers sent to server-side endpoints. The application shows how authenticated upload requests can be handled by ASP.NET Core controller actions that validate incoming authorization information before saving or removing files. This approach helps developers protect upload APIs while maintaining a seamless client-side upload experience.
 
 ## Key Features
 
@@ -34,17 +34,17 @@ This sample demonstrates how to secure file upload operations in a Blazor applic
 2. Open `BlazorFileUploadJWT.sln`.
 3. Restore NuGet packages.
 4. Build the solution.
-5. Set the `BlazorFileUploadJWT.Server` project as the startup project if prompted.
+5. Set the `BlazorFileUploadJWT` project as the startup project if prompted.
 6. Run the application using `Ctrl+F5`.
 
 **Visual Studio Code**
 
 1. Open the repository folder in Visual Studio Code.
 2. Open the integrated terminal.
-3. Navigate to the `Server` project directory in BlazorFileUploadJWT:
+3. Navigate to the Blazor Web App (server) project directory:
 
 ```bash
-cd BlazorFileUploadJWT/Server
+cd BlazorFileUploadJWT
 ```
 
 4. Restore project dependencies:
